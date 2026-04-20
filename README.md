@@ -1,48 +1,63 @@
-This is a Kotlin Multiplatform project targeting Android, iOS, Desktop (JVM).
+# Compose Multiplatform UI Testing Demo
 
-* [/composeApp](./composeApp/src) is for code that will be shared across your Compose Multiplatform applications.
-  It contains several subfolders:
-  - [commonMain](./composeApp/src/commonMain/kotlin) is for code that’s common for all targets.
-  - Other folders are for Kotlin code that will be compiled for only the platform indicated in the folder name.
-    For example, if you want to use Apple’s CoreCrypto for the iOS part of your Kotlin app,
-    the [iosMain](./composeApp/src/iosMain/kotlin) folder would be the right place for such calls.
-    Similarly, if you want to edit the Desktop (JVM) specific part, the [jvmMain](./composeApp/src/jvmMain/kotlin)
-    folder is the appropriate location.
+This repository is the official companion code for the article: **"Mastering Shared UI Testing in Compose Multiplatform"**.
 
-* [/iosApp](./iosApp/iosApp) contains iOS applications. Even if you’re sharing your UI with Compose Multiplatform,
-  you need this entry point for your iOS app. This is also where you should add SwiftUI code for your project.
+It serves as a practical implementation of a unified testing strategy, demonstrating how to write UI tests once in `commonTest` and execute them across **Android**, **iOS**, and **Desktop** targets.
 
-### Build and Run Android Application
+## 📖 What This Demo Covers
 
-To build and run the development version of the Android app, use the run configuration from the run widget
-in your IDE’s toolbar or build it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:assembleDebug
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:assembleDebug
-  ```
+This project showcases several advanced Compose Multiplatform concepts discussed in the article:
 
-### Build and Run Desktop (JVM) Application
+- **Unified UI Testing**: Leveraging the `ComposeUiTest` API to run the same test suite across all supported platforms.
+- **Asynchronous Testing**: Implementing `waitUntil` and semantic node polling to handle `LaunchedEffect` and Coroutine-driven state changes (see `FeedScreenTest.kt`).
+- **Shared Architecture**: A clean, multiplatform implementation of `ViewModel` and `StateFlow` using Jetpack Lifecycle.
+- **Navigation & State**: A simple but effective screen switching mechanism (Home -> Login -> Feed) managed within the shared source set.
 
-To build and run the development version of the desktop app, use the run configuration from the run widget
-in your IDE’s toolbar or run it directly from the terminal:
-- on macOS/Linux
-  ```shell
-  ./gradlew :composeApp:run
-  ```
-- on Windows
-  ```shell
-  .\gradlew.bat :composeApp:run
-  ```
+## 🛠 Tech Stack
 
-### Build and Run iOS Application
+- **Framework**: [Compose Multiplatform](https://www.jetbrains.com/lp/compose-multiplatform/)
+- **Architecture**: Jetpack ViewModel (shared in `commonMain`)
+- **Testing**: Compose UI Test API (v2)
+- **Concurrency**: Kotlinx Coroutines
 
-To build and run the development version of the iOS app, use the run configuration from the run widget
-in your IDE’s toolbar or open the [/iosApp](./iosApp) directory in Xcode and run it from there.
+## 🚀 Getting Started
+
+### Prerequisites
+- **Android Studio Koala** (or newer)
+- **JDK 17**
+- **Xcode** (for iOS testing/running)
+
+### Running the Application
+- **Android**: Run the `composeApp` configuration.
+- **Desktop**: Execute `./gradlew :composeApp:run`
+- **iOS**: Open `iosApp/iosApp.xcworkspace` in Xcode.
+
+## 🧪 Running the Tests
+
+The core value of this repository is the shared testing suite located in `composeApp/src/commonTest`.
+
+### Desktop (JVM)
+```bash
+./gradlew :composeApp:test
+```
+
+### Android (Instrumented)
+```bash
+./gradlew :composeApp:connectedDebugAndroidTest
+```
+
+### Example: Testing Async Loading
+```kotlin
+@Test
+fun feedScreen_showsLoadingThenContent() = runComposeUiTest {
+    // ... initial loading state check ...
+    
+    // Explicitly wait for the list to appear after async load
+    waitUntil(timeoutMillis = 1000) {
+        onAllNodesWithTag("feed_list").fetchSemanticsNodes().isNotEmpty()
+    }
+}
+```
 
 ---
-
-Learn more about [Kotlin Multiplatform](https://www.jetbrains.com/help/kotlin-multiplatform-dev/get-started.html)…
+*For the full breakdown of how this was built, read the complete article on [Medium](#) / [Dev.to](#).*
