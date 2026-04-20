@@ -1,6 +1,6 @@
 # Compose Multiplatform UI Testing Demo
 
-This repository is the official companion code for the article: **"Mastering Shared UI Testing in Compose Multiplatform"**.
+This repository is the official companion code for the article: **"Clean Lap: UI Testing in Compose Multiplatform"**.
 
 It serves as a practical implementation of a unified testing strategy, demonstrating how to write UI tests once in `commonTest` and execute them across **Android**, **iOS**, and **Desktop** targets.
 
@@ -60,4 +60,4 @@ fun feedScreen_showsLoadingThenContent() = runComposeUiTest {
 ```
 
 ---
-*For the full breakdown of how this was built, read the complete article on [Medium](#) / [Dev.to](#).*
+*For the full breakdown of how this was built, read the complete article on [KMP Bits](https://kmpbits.com/posts/compose-ui-test-cmp).*
